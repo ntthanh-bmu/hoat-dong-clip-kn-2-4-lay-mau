@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Clip tình huống: Lấy mẫu và đo thể tích thuốc lỏng (Kiểm nghiệm thuốc)</title>
+    <style>
+      :root {
+        --bg: #eef4f9;
+        --bg-soft: #dce9f5;
+        --surface: #fdfdff;
+        --surface-2: #f2f7fb;
+        --ink: #1f3b5c;
+        --ink-soft: #4a6a8a;
+        --line: #c3d5e6;
+        --accent: #2e5f8a;
+        --accent-ink: #1f3b5c;
+        --accent-soft: #e2eef8;
+        --blue: #2e5f8a;
+        --blue-soft: #dce9f5;
+        --ok: #22713f;
+        --ok-bg: #e2f3e6;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e4;
+        --warn-bg: #fdf3e0;
+        --shadow: 0 10px 30px rgba(31, 59, 92, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14202e;
+          --bg-soft: #1b2c40;
+          --surface: #1e3049;
+          --surface-2: #26394f;
+          --ink: #e8f0f8;
+          --ink-soft: #b3c9dd;
+          --line: #3a5470;
+          --accent: #7fb3d9;
+          --accent-ink: #a9cdea;
+          --accent-soft: #22374e;
+          --blue: #7fb3d9;
+          --blue-soft: #22374e;
+          --ok: #7fd79b;
+          --ok-bg: #1e3a28;
+          --bad: #ff9d94;
+          --bad-bg: #452220;
+          --warn-bg: #40351c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        font-size: 16px;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0 -16px;
+        padding: 30px 20px 24px;
+        background: linear-gradient(160deg, var(--bg-soft), var(--bg) 78%);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero .inner { position: relative; max-width: 880px; margin: 0 auto; }
+      .hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -.01em;
+      }
+      .hero .sub { margin: 0 0 12px; color: var(--ink-soft); font-size: 1.02rem; font-weight: 600; }
+      .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero .meta span {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: .85rem;
+        color: var(--ink-soft);
+      }
+      section.act {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px 24px;
+        margin-top: 22px;
+      }
+      section.act > h2 {
+        margin: 0 0 4px;
+        font-size: 1.28rem;
+        line-height: 1.35;
+        font-weight: 800;
+      }
+      .debai {
+        background: var(--blue-soft);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin: 10px 0 18px;
+        font-size: .97rem;
+      }
+      .debai strong { display: block; margin-bottom: 2px; color: var(--blue); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+      .debai p { margin: 0; }
+      video.clip {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #000;
+      }
+      .clip-note { font-size: .9rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .question-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        margin: 16px 0 0;
+        font-size: 1rem;
+      }
+      .question-text strong { color: var(--accent-ink); display: block; margin-bottom: 4px; }
+      .question-text p { margin: 0; }
+      textarea {
+        width: 100%;
+        font: inherit;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 140px;
+        resize: vertical;
+        background: var(--surface-2);
+        color: var(--ink);
+        margin-top: 16px;
+      }
+      textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 20px;
+        min-height: 44px;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { button { color: #14202e; } }
+      button.ghost { background: transparent; color: var(--accent-ink); }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .55; cursor: default; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .score-line { margin-top: 14px; font-weight: 700; display: none; }
+      .score-line.show { display: block; }
+      .hint-box { display: none; background: var(--warn-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+      .hint-box.show { display: block; }
+      .hint-box strong { color: var(--blue); display: block; margin-bottom: 4px; }
+      .hint-box ul { margin: 4px 0 0; padding-left: 20px; }
+      .retry-reminder { display: none; background: var(--bad-bg); border: 2px solid var(--bad); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; font-weight: 700; }
+      .retry-reminder.show { display: block; }
+      .model { display: none; margin-top: 14px; }
+      .model.show { display: block; }
+      .model .model-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--blue);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        font-size: .96rem;
+      }
+      .model .model-text strong { color: var(--blue); display: block; margin-bottom: 4px; }
+      .model .model-text p { margin: 0 0 8px; }
+      .model .model-text p:last-child { margin-bottom: 0; }
+      .rubric { margin-top: 12px; }
+      .rubric p.rubric-title { font-weight: 700; margin: 0 0 6px; font-size: .95rem; }
+      .rubric label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        min-height: 44px;
+        font-size: .95rem;
+      }
+      .rubric input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .rubric .pts { margin-left: auto; font-weight: 800; color: var(--blue); white-space: nowrap; }
+      .case-score { font-weight: 700; margin-top: 6px; }
+      .done-box {
+        display: none;
+        background: var(--ok-bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 14px;
+        font-size: .97rem;
+      }
+      .done-box.show { display: block; }
+      .done-box strong { color: var(--ok); }
+      footer.src { margin-top: 26px; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="inner">
+          <h1>Clip tình huống: Lấy mẫu và đo thể tích thuốc lỏng</h1>
+          <p class="sub">Bài 7 — Các phép thử và yêu cầu chất lượng thuốc dạng lỏng</p>
+          <div class="meta">
+            <span>Không tiếng · Có phụ đề</span>
+            <span>Clip: 70 giây · 8 khung hình</span>
+            <span>Thời lượng làm bài: khoảng 15 phút</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="act" id="c24lm">
+        <h2>Xem clip, chỉ ra hai lỗi và đánh giá lại lô siro</h2>
+        <div class="debai">
+          <strong>Đề bài</strong>
+          <p>Hãy xem hết clip dưới đây (clip không có tiếng, hãy đọc phụ đề), rồi viết câu trả lời vào ô bên dưới. Tình huống trong clip là giả định, không phải ca kiểm nghiệm thật.</p>
+        </div>
+
+        <video class="clip" id="clipVideo" controls preload="metadata" playsinline src="clip.mp4">
+          Trình duyệt của bạn không phát được video. Hãy tải clip về rồi mở bằng trình phát video trên máy.
+        </video>
+        <p class="clip-note">Clip dài 70 giây, gồm 8 khung hình: thẻ tiêu đề, 6 khung hội thoại và thẻ câu hỏi cuối clip. Bạn có thể xem lại clip nhiều lần trước khi trả lời.</p>
+
+        <div class="question-text">
+          <strong>Câu hỏi trong clip</strong>
+          <p>Hãy chỉ ra hai lỗi trong cách lấy mẫu và cách đo thể tích của Dược sĩ cao đẳng, hướng dẫn lại cách làm đúng và đánh giá lại lô thuốc này.</p>
+        </div>
+
+        <textarea id="c24lm-answer" aria-label="Bài viết của bạn" placeholder="Viết câu trả lời của bạn tại đây (4–6 câu): chỉ ra hai lỗi trong cách lấy mẫu và cách đo thể tích, hướng dẫn lại cách làm đúng và đánh giá lại lô thuốc…"></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="c24lm-grade">Kiểm tra</button>
+          <button type="button" id="c24lm-reset" class="ghost">Làm lại</button>
+        </div>
+        <p class="score-line" id="c24lm-score" role="status"></p>
+        <div class="hint-box" id="c24lmHintBox" role="status"></div>
+        <div class="retry-reminder" id="c24lmReminder" role="status">Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</div>
+
+        <div class="model" id="c24lmModel">
+          <div class="model-text">
+            <strong>Đáp án mẫu</strong>
+            <p>(1) Lấy mẫu sai: thuốc uống đa liều phải lấy 10 đơn vị đóng gói, lấy 5 đơn vị là chưa đủ đại diện.</p>
+            <p>(2) Đo sai: phải giữ đồ đựng nghiêng 30° so với phương nằm ngang, gạn trong không quá 10 phút cho thuốc chảy hết, không để hình thành bọt khí. Đo vội làm thể tích đọc được thấp hơn thực tế.</p>
+            <p>(3) Đánh giá lại đúng cách: đo lại đủ 10 chai đúng quy trình được thể tích trung bình 100,8 ml, chai thấp nhất 96,5 ml → Đạt vì thể tích trung bình ≥ 100 ml và từng chai ≥ 95 ml (95 ml); không cần thử lần 2.</p>
+          </div>
+          <div class="rubric">
+            <p class="rubric-title">Tự chấm theo 3 tiêu chí (tối đa 10 điểm):</p>
+            <label><input type="checkbox" data-pts="4"><span>Chỉ ra lỗi lấy mẫu: thuốc uống đa liều phải lấy 10 đơn vị đóng gói, lấy 5 đơn vị là chưa đủ.</span><span class="pts">4 điểm</span></label>
+            <label><input type="checkbox" data-pts="3"><span>Hướng dẫn cách đo đúng: nghiêng đồ đựng 30°, gạn không quá 10 phút, không để bọt khí.</span><span class="pts">3 điểm</span></label>
+            <label><input type="checkbox" data-pts="3"><span>Đánh giá lại: trung bình 100,8 ml, chai thấp nhất 96,5 ml → Đạt, không cần thử lần 2.</span><span class="pts">3 điểm</span></label>
+          </div>
+          <p class="case-score">Điểm tự chấm: <span class="cs-val">0</span>/10</p>
+        </div>
+
+        <div class="done-box" id="c24lmDone">
+          <strong>Bạn đã hoàn thành nhiệm vụ này.</strong><br>
+          Mẹo học: với thuốc uống đa liều, hãy nhớ số đơn vị lấy mẫu, cách gạn thuốc vào ống đong và tiêu chí đánh giá trước khi kết luận.
+        </div>
+      </section>
+
+      <footer class="src">Tình huống trong clip là giả định, không dùng dữ liệu kiểm nghiệm thật.</footer>
+    </div>
+
+    <script>
+      (function () {
+        function fold(s) {
+          return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+        }
+        // All four keyword groups must be present at once (diacritic-insensitive):
+        // (1) sampling: "10 don vi" (or "10 chai") — the required sample size
+        // for a multi-dose oral liquid; (2) measuring method: "30" and
+        // "10 phut" — tilt 30 deg from horizontal, decant within 10 min;
+        // (3) re-measurement: "100,8" (or "100.8") and "96,5" (or "96.5") —
+        // mean and lowest bottle after measuring correctly; (4) conclusion:
+        // "dat" present and "khong dat" absent — the batch passes.
+        function evaluate(raw) {
+          var t = fold(raw);
+          var sampling = t.indexOf("10 don vi") !== -1 || t.indexOf("10 chai") !== -1;
+          var method = t.indexOf("30") !== -1 && t.indexOf("10 phut") !== -1;
+          var reeval = (t.indexOf("100,8") !== -1 || t.indexOf("100.8") !== -1)
+            && (t.indexOf("96,5") !== -1 || t.indexOf("96.5") !== -1);
+          var conclusion = t.indexOf("dat") !== -1 && t.indexOf("khong dat") === -1;
+          return { sampling: sampling, method: method, reeval: reeval,
+                   conclusion: conclusion,
+                   ok: sampling && method && reeval && conclusion };
+        }
+        var attempt = 1;
+        var redoUsed = false;
+        var done = false;
+        var ta = document.getElementById("c24lm-answer");
+        var scoreEl = document.getElementById("c24lm-score");
+        var hintBox = document.getElementById("c24lmHintBox");
+        var reminder = document.getElementById("c24lmReminder");
+        var model = document.getElementById("c24lmModel");
+        var doneBox = document.getElementById("c24lmDone");
+        var gradeBtn = document.getElementById("c24lm-grade");
+        var resetBtn = document.getElementById("c24lm-reset");
+
+        gradeBtn.addEventListener("click", function () {
+          if (done) return;
+          var r = evaluate(ta.value);
+          if (r.ok) {
+            done = true;
+            scoreEl.textContent = "Kết quả: bài viết của bạn đã đủ ý — đã chỉ ra đúng hai lỗi, hướng dẫn lại cách làm đúng và đánh giá đúng lô thuốc.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            doneBox.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+            return;
+          }
+          if (attempt === 1) {
+            attempt = 2;
+            scoreEl.textContent = "Kết quả: bài viết của bạn còn thiếu ý. Hãy đọc gợi ý ôn tập dưới đây rồi làm lại lần 2.";
+            scoreEl.classList.add("show");
+            hintBox.innerHTML = "<strong>Gợi ý ôn tập</strong><ul><li>Ôn lại số lượng đơn vị cần lấy mẫu đối với thuốc uống đa liều.</li><li>Ôn lại cách gạn thuốc từ đồ đựng vào ống đong: góc nghiêng, thời gian gạn và bọt khí.</li><li>Ôn lại tiêu chí đánh giá lô thuốc uống đa liều và cách đánh giá lại sau khi đo đúng quy trình.</li></ul>";
+            hintBox.classList.add("show");
+            reminder.classList.add("show");
+          } else {
+            done = true;
+            scoreEl.textContent = "Kết quả: bài viết của bạn còn thiếu ý. Hãy đọc kỹ đáp án mẫu dưới đây và đối chiếu với bài viết của mình.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+          }
+        });
+        resetBtn.addEventListener("click", function () {
+          if (redoUsed || done) return;
+          redoUsed = true;
+          ta.value = "";
+          scoreEl.classList.remove("show");
+          scoreEl.textContent = "";
+          hintBox.classList.remove("show");
+          hintBox.innerHTML = "";
+          reminder.classList.remove("show");
+          this.disabled = true;
+          this.textContent = "Đã dùng 1 lần làm lại";
+        });
+        function refreshScore() {
+          var s = 0;
+          document.querySelectorAll("#c24lmModel input[type=checkbox]").forEach(function (cb) {
+            if (cb.checked) s += parseInt(cb.getAttribute("data-pts"), 10);
+          });
+          document.querySelector("#c24lmModel .cs-val").textContent = s;
+        }
+        document.querySelectorAll("#c24lmModel input[type=checkbox]").forEach(function (cb) {
+          cb.addEventListener("change", refreshScore);
+        });
+      })();
+    </script>
+  </body>
+</html>
